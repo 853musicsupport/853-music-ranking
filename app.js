@@ -7,6 +7,93 @@ function el(tag, className, text) {
   return node;
 }
 
+
+function num(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function round1(n) {
+  return (Math.round((n + Number.EPSILON) * 10) / 10).toFixed(1);
+}
+
+function componentPoints(value, max, weight) {
+  if (!(max > 0)) return "0.0";
+  return round1((value / max) * weight);
+}
+
+function fillRatio(value, max) {
+  if (!(max > 0)) return 0;
+  return Math.max(0, Math.min(1, value / max));
+}
+
+function metricMaxes(entries) {
+  const max = { views: 0, engage: 0, comments: 0, likes: 0 };
+  for (const item of entries) {
+    max.views = Math.max(max.views, num(item.views));
+    max.engage = Math.max(max.engage, num(item.shares) + num(item.saves));
+    max.comments = Math.max(max.comments, num(item.comments));
+    max.likes = Math.max(max.likes, num(item.likes));
+  }
+  return max;
+}
+
+function metricRow(label, value, max, weight, countText) {
+  const row = el("div", "metric");
+  row.appendChild(el("span", "metric-label", label));
+  const bar = el("span", "metric-bar");
+  bar.setAttribute("aria-hidden", "true");
+  const fill = el("span", "metric-fill");
+  fill.style.width = (fillRatio(value, max) * 100).toFixed(2) + "%";
+  bar.appendChild(fill);
+  row.appendChild(bar);
+  row.appendChild(el("span", "metric-count", countText));
+  row.appendChild(el("span", "metric-pts", "+" + componentPoints(value, max, weight)));
+  return row;
+}
+
+function buildDetail(item, max) {
+  const detail = el("div", "detail");
+  detail.id = "detail-" + item.rank;
+  detail.hidden = true;
+
+  const views = num(item.views);
+  const shares = num(item.shares);
+  const saves = num(item.saves);
+  const engage = shares + saves;
+  const comments = num(item.comments);
+  const likes = num(item.likes);
+
+  detail.appendChild(metricRow("Views", views, max.views, 20, String(views)));
+  detail.appendChild(metricRow("分享/收藏", engage, max.engage, 25, shares + " 分享 · " + saves + " 收藏"));
+  detail.appendChild(metricRow("留言", comments, max.comments, 25, String(comments)));
+  detail.appendChild(metricRow("Likes", likes, max.likes, 30, String(likes)));
+
+  if (item.url) {
+    const btn = el("a", "detail-ig", "去 IG 聽吓");
+    btn.href = item.url;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    btn.addEventListener("click", (ev) => ev.stopPropagation());
+    detail.appendChild(btn);
+  }
+  return detail;
+}
+
+function setOpen(card, open) {
+  const toggle = card.querySelector(".row-toggle");
+  const detail = card.querySelector(".detail");
+  card.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  detail.hidden = !open;
+}
+
+function closeOthers(list, except) {
+  for (const card of list.querySelectorAll(".row.open")) {
+    if (card !== except) setOpen(card, false);
+  }
+}
+
 function render(data) {
   app.replaceChildren();
 
@@ -59,9 +146,14 @@ function render(data) {
   app.appendChild(hero);
 
   const list = el("section", "list");
+  const maxes = metricMaxes(data.entries);
   for (const item of data.entries) {
     const row = el("article", "row");
-    row.appendChild(el("div", "rank", String(item.rank)));
+    const toggle = el("button", "row-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "detail-" + item.rank);
+    toggle.appendChild(el("div", "rank", String(item.rank)));
 
     const main = el("div", "row-main");
     const title = el("h2", "row-title");
@@ -79,10 +171,17 @@ function render(data) {
     } else {
       main.appendChild(el("p", "row-meta", item.meta));
     }
-    row.appendChild(main);
+    toggle.appendChild(main);
 
-    row.appendChild(el("div", "trend", item.trend == null ? "" : item.trend));
-    row.appendChild(el("div", "score", item.score == null ? "未知" : item.score));
+    toggle.appendChild(el("div", "trend", item.trend == null ? "" : item.trend));
+    toggle.appendChild(el("div", "score", item.score == null ? "未知" : item.score));
+    row.appendChild(toggle);
+    row.appendChild(buildDetail(item, maxes));
+    toggle.addEventListener("click", () => {
+      const willOpen = toggle.getAttribute("aria-expanded") !== "true";
+      closeOthers(list, row);
+      setOpen(row, willOpen);
+    });
     list.appendChild(row);
   }
   app.appendChild(list);
