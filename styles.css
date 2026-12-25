@@ -452,7 +452,7 @@ h1.title {
     grid-template-columns: 30px minmax(0, 1fr) 52px;
     grid-template-areas:
       "rank title score"
-      "rank meta meta";
+      "rank meta trend";
     column-gap: 6px;
     row-gap: 2px;
     padding: 12px 8px 12px 4px;
@@ -466,14 +466,15 @@ h1.title {
     grid-area: meta;
     margin-top: 1px;
     word-break: keep-all;
+    padding-right: 8px;
   }
-  .row-toggle { position: relative; }
   .trend {
-    position: absolute;
-    right: 8px;
-    bottom: 10px;
-    width: 28px;
+    position: static;
+    grid-area: trend;
+    width: auto;
     font-size: 18px;
+    justify-self: end;
+    padding-right: 2px;
   }
   .score { grid-area: score; font-size: 19px; }
 
