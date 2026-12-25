@@ -149,8 +149,9 @@ function render(data) {
   const maxes = metricMaxes(data.entries);
   for (const item of data.entries) {
     const row = el("article", "row");
-    const toggle = el("button", "row-toggle");
-    toggle.type = "button";
+    const toggle = el("div", "row-toggle");
+    toggle.setAttribute("role", "button");
+    toggle.tabIndex = 0;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", "detail-" + item.rank);
     toggle.appendChild(el("div", "rank", String(item.rank)));
@@ -177,10 +178,17 @@ function render(data) {
     toggle.appendChild(el("div", "score", item.score == null ? "未知" : item.score));
     row.appendChild(toggle);
     row.appendChild(buildDetail(item, maxes));
-    toggle.addEventListener("click", () => {
+    const toggleRow = () => {
       const willOpen = toggle.getAttribute("aria-expanded") !== "true";
       closeOthers(list, row);
       setOpen(row, willOpen);
+    };
+    toggle.addEventListener("click", toggleRow);
+    toggle.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        toggleRow();
+      }
     });
     list.appendChild(row);
   }
