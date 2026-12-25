@@ -230,7 +230,7 @@ h1.title {
 
 .row-toggle {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) 42px 72px;
+  grid-template-columns: 36px minmax(0, 1fr) 18px 56px;
   align-items: center;
   column-gap: 0;
   width: 100%;
@@ -259,10 +259,10 @@ h1.title {
 
 .metric {
   display: grid;
-  grid-template-columns: 86px 22px minmax(0, 1fr) 54px;
+  grid-template-columns: 72px minmax(42px, 68px) minmax(0, 1fr) 46px;
   align-items: center;
   min-height: 28px;
-  column-gap: 0;
+  column-gap: 8px;
 }
 
 .metric-label {
@@ -273,8 +273,8 @@ h1.title {
 
 .metric-bar {
   display: block;
-  width: 14px;
-  height: 10px;
+  width: 100%;
+  height: 8px;
   border-radius: 999px;
   background: #e9d7b8;
   overflow: hidden;
@@ -328,8 +328,9 @@ h1.title {
 
 .row-main {
   min-width: 0;
-  max-width: 142px;
-  padding-left: 4px;
+  max-width: none;
+  padding-left: 2px;
+  padding-right: 6px;
 }
 
 .row-title {
@@ -439,3 +440,64 @@ h1.title {
     border: 1px solid var(--line-soft);
   }
 }
+
+/* Phone-width card on every screen: keep the roomier row layout. */
+@media (min-width: 0px) {
+  .page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .row-toggle {
+    grid-template-columns: 30px minmax(0, 1fr) 52px;
+    grid-template-areas:
+      "rank title score"
+      "rank meta meta";
+    column-gap: 6px;
+    row-gap: 2px;
+    padding: 12px 8px 12px 4px;
+    align-items: center;
+  }
+
+  .row-main { display: contents; }
+  .rank { grid-area: rank; font-size: 21px; }
+  .row-title { grid-area: title; }
+  .row-meta {
+    grid-area: meta;
+    margin-top: 1px;
+    word-break: keep-all;
+  }
+  .row-toggle { position: relative; }
+  .trend {
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    width: 28px;
+    font-size: 18px;
+  }
+  .score { grid-area: score; font-size: 19px; }
+
+  .detail { padding: 8px 10px 12px 10px; }
+
+  .metric {
+    grid-template-columns: 62px 34px minmax(0, 1fr) 42px;
+    column-gap: 6px;
+  }
+
+  .metric-count {
+    padding-right: 4px;
+    font-size: 12.6px;
+  }
+
+  .metric-label,
+  .metric-pts {
+    font-size: 12.6px;
+  }
+
+  .updated {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+.meta-bit { white-space: nowrap; }

@@ -158,19 +158,18 @@ function render(data) {
 
     const main = el("div", "row-main");
     const title = el("h2", "row-title");
-    if (Array.isArray(item.titleLines)) {
-      item.titleLines.forEach((line, i) => {
-        if (i) title.appendChild(document.createElement("br"));
-        title.appendChild(document.createTextNode(line));
-      });
-    } else {
-      title.textContent = item.title;
-    }
+    title.textContent = item.title;
     main.appendChild(title);
     if (item.metaUnknown || item.meta == null) {
       main.appendChild(el("p", "row-meta unknown", "未知"));
     } else {
-      main.appendChild(el("p", "row-meta", item.meta));
+      const meta = el("p", "row-meta");
+      String(item.meta).split(" · ").forEach((part, i) => {
+        if (i) meta.appendChild(document.createTextNode(" · "));
+        const bit = el("span", "meta-bit", part);
+        meta.appendChild(bit);
+      });
+      main.appendChild(meta);
     }
     toggle.appendChild(main);
 
