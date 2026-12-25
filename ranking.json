@@ -3,7 +3,7 @@
   "badge": "ON AIR · 每月排行榜",
   "title": "每月排行榜",
   "tagline": "本地有音樂，就要有人播。排行榜每三日更新一次。",
-  "month": "2026年12月",
+  "month": "第1期 · 2026年12月",
   "updated": "每三日更新 · 數據更新：2026/12/25 09:05（澳門時間）",
   "hero": {
     "label": "本月榜首 · No.1",
@@ -32,7 +32,8 @@
       "likes": 16,
       "comments": 10,
       "shares": 6,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 2,
@@ -45,7 +46,8 @@
       "likes": 19,
       "comments": 2,
       "shares": 5,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 3,
@@ -58,7 +60,8 @@
       "likes": 17,
       "comments": 2,
       "shares": 2,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 4,
@@ -71,7 +74,8 @@
       "likes": 25,
       "comments": 2,
       "shares": 0,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 5,
@@ -84,7 +88,8 @@
       "likes": 13,
       "comments": 6,
       "shares": 2,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 6,
@@ -97,7 +102,8 @@
       "likes": 14,
       "comments": 2,
       "shares": 2,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 7,
@@ -110,7 +116,8 @@
       "likes": 23,
       "comments": 0,
       "shares": 1,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 8,
@@ -127,7 +134,8 @@
       "likes": 16,
       "comments": 4,
       "shares": 1,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 9,
@@ -144,7 +152,8 @@
       "likes": 14,
       "comments": 1,
       "shares": 1,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 10,
@@ -161,7 +170,8 @@
       "likes": 14,
       "comments": 0,
       "shares": 3,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 11,
@@ -174,7 +184,8 @@
       "likes": 14,
       "comments": 2,
       "shares": 0,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 12,
@@ -187,7 +198,8 @@
       "likes": 20,
       "comments": 0,
       "shares": 0,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 13,
@@ -204,7 +216,8 @@
       "likes": 8,
       "comments": 1,
       "shares": 3,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 14,
@@ -221,7 +234,8 @@
       "likes": 3,
       "comments": 2,
       "shares": 1,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 15,
@@ -238,7 +252,8 @@
       "likes": 4,
       "comments": 1,
       "shares": 1,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 16,
@@ -255,7 +270,8 @@
       "likes": 4,
       "comments": 2,
       "shares": 0,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 17,
@@ -268,7 +284,8 @@
       "likes": 4,
       "comments": 0,
       "shares": 0,
-      "saves": 1
+      "saves": 1,
+      "period": 1
     },
     {
       "rank": 18,
@@ -281,7 +298,8 @@
       "likes": 4,
       "comments": 0,
       "shares": 0,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     },
     {
       "rank": 19,
@@ -294,7 +312,8 @@
       "likes": 1,
       "comments": 0,
       "shares": 0,
-      "saves": 0
+      "saves": 0,
+      "period": 1
     }
   ],
   "scoring": {
@@ -306,5 +325,24 @@
     "station": "853 澳門音樂電台 · ON AIR 🎧",
     "handle": "@macau.musicsupport",
     "handleUrl": "https://www.instagram.com/macau.musicsupport/"
-  }
+  },
+  "periodRule": "每期最後 7 天發佈的曲目，歸入下一期。",
+  "periods": [
+    {
+      "id": 1,
+      "label": "第1期",
+      "caption": "2026年12月",
+      "from": "2026-12-01",
+      "to": "2026-12-24",
+      "heroLabel": "第1期榜首 · No.1"
+    },
+    {
+      "id": 2,
+      "label": "第2期",
+      "caption": "2027年1月",
+      "from": "2026-12-25",
+      "to": "2027-01-24",
+      "empty": "12月25日至31日發佈的曲目會歸入第2期。而家未有曲目。"
+    }
+  ]
 }

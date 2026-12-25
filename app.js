@@ -94,8 +94,42 @@ function closeOthers(list, except) {
   }
 }
 
+function periodOf(item) {
+  return Number(item.period) || 1;
+}
+
+function entriesForPeriod(data, periodId) {
+  return data.entries
+    .filter((item) => periodOf(item) === periodId)
+    .slice()
+    .sort((a, b) => Number(b.score) - Number(a.score) || a.rank - b.rank)
+    .map((item, index) => Object.assign({}, item, { rank: index + 1 }));
+}
+
 function render(data) {
   app.replaceChildren();
+  const defined = Array.isArray(data.periods) && data.periods.length
+    ? data.periods
+    : [{ id: 1, label: "第1期", caption: data.month, heroLabel: data.hero.label }];
+  const periods = defined.filter((p) => data.entries.some((item) => periodOf(item) === p.id));
+  if (!periods.length) periods.push(defined[0]);
+  let current = periods[0].id;
+  const shell = el("div", "ranking-shell");
+  app.appendChild(shell);
+
+  function paint() {
+    shell.replaceChildren();
+    const period = periods.find((p) => p.id === current) || periods[0];
+    const entries = entriesForPeriod(data, period.id);
+    renderPeriod(data, period, periods, entries, shell, (id) => {
+      current = id;
+      paint();
+    });
+  }
+  paint();
+}
+
+function renderPeriod(data, period, periods, entries, app, onSelect) {
 
   const sealWrap = el("div", "seal-wrap");
   const seal = document.createElement("img");
@@ -111,11 +145,25 @@ function render(data) {
   const h1 = el("h1", "title", data.title);
   app.appendChild(h1);
   app.appendChild(el("p", "tagline", data.tagline));
-  app.appendChild(el("div", "month", data.month));
+  if (periods.length > 1) {
+    const tabs = el("div", "period-tabs");
+    tabs.setAttribute("role", "tablist");
+    for (const p of periods) {
+      const tab = el("button", "period-tab" + (p.id === period.id ? " active" : ""), p.label);
+      tab.type = "button";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", p.id === period.id ? "true" : "false");
+      tab.addEventListener("click", () => onSelect(p.id));
+      tabs.appendChild(tab);
+    }
+    app.appendChild(tabs);
+  }
+  app.appendChild(el("div", "month", period.label + " · " + (period.caption || data.month)));
+  if (data.periodRule) app.appendChild(el("p", "period-rule", data.periodRule));
   app.appendChild(el("p", "updated", data.updated));
 
   const hero = el("section", "hero");
-  hero.appendChild(el("div", "hero-label", data.hero.label));
+  hero.appendChild(el("div", "hero-label", period.heroLabel || data.hero.label));
   hero.appendChild(el("p", "hero-artist", data.hero.artist));
   hero.appendChild(el("p", "hero-song", data.hero.song));
 
@@ -146,8 +194,8 @@ function render(data) {
   app.appendChild(hero);
 
   const list = el("section", "list");
-  const maxes = metricMaxes(data.entries);
-  for (const item of data.entries) {
+  const maxes = metricMaxes(entries);
+  for (const item of entries) {
     const row = el("article", "row");
     const toggle = el("div", "row-toggle");
     toggle.setAttribute("role", "button");
@@ -166,7 +214,7 @@ function render(data) {
       const meta = el("p", "row-meta");
       String(item.meta).split(" · ").forEach((part, i) => {
         if (i) meta.appendChild(document.createTextNode(" · "));
-        const bit = el("span", "meta-bit", part);
+        const bit = el("span", "meta-bit", i === 0 ? (period.label + " · " + part) : part);
         meta.appendChild(bit);
       });
       main.appendChild(meta);
