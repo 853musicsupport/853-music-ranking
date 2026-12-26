@@ -162,6 +162,12 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   if (data.periodRule) app.appendChild(el("p", "period-rule", data.periodRule));
   app.appendChild(el("p", "updated", data.updated));
 
+  const rulesLinkWrap = el("p", "rules-entry");
+  const rulesLink = el("a", "rules-link", "查看完整規則");
+  rulesLink.href = "rules.html";
+  rulesLinkWrap.appendChild(rulesLink);
+  app.appendChild(rulesLinkWrap);
+
   const hero = el("section", "hero");
   hero.appendChild(el("div", "hero-label", period.heroLabel || data.hero.label));
   hero.appendChild(el("p", "hero-artist", data.hero.artist));
@@ -253,6 +259,9 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     scoringBody.textContent = data.scoring.body;
   }
   scoring.appendChild(scoringBody);
+  const scoringRules = el("a", "rules-link rules-link-scoring", "查看完整規則");
+  scoringRules.href = "rules.html";
+  scoring.appendChild(scoringRules);
   app.appendChild(scoring);
 
   const footer = el("footer", "footer");
