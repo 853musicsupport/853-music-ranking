@@ -38,18 +38,38 @@ function metricMaxes(entries) {
   return max;
 }
 
-function metricRow(label, value, max, weight, countText) {
+function metricRow(label, value, max, weight, countText, unscored) {
   const row = el("div", "metric");
   row.appendChild(el("span", "metric-label", label));
   const bar = el("span", "metric-bar");
   bar.setAttribute("aria-hidden", "true");
   const fill = el("span", "metric-fill");
-  fill.style.width = (fillRatio(value, max) * 100).toFixed(2) + "%";
+  fill.style.width = unscored ? "0%" : (fillRatio(value, max) * 100).toFixed(2) + "%";
   bar.appendChild(fill);
   row.appendChild(bar);
   row.appendChild(el("span", "metric-count", countText));
-  row.appendChild(el("span", "metric-pts", "+" + componentPoints(value, max, weight)));
+  row.appendChild(el("span", "metric-pts", unscored ? "未計" : "+" + componentPoints(value, max, weight)));
   return row;
+}
+
+function splitTitle(title) {
+  const m = String(title || "").match(/^(.*)〈(.*)〉$/);
+  if (!m) return { artist: String(title || ""), song: "" };
+  return { artist: m[1], song: "〈" + m[2] + "〉" };
+}
+
+function heroLinesFor(item) {
+  const parts = String(item.meta || "").split(" · ");
+  const md = parts[0] || "";
+  const date = item.date || (md ? "2026-" + md : "");
+  const views = num(item.views);
+  const viewsText = views >= 1000 ? views.toLocaleString("en-US") : String(views);
+  const engage = num(item.shares) + num(item.saves);
+  return [
+    date + " 推薦 · " + viewsText,
+    "Views · " + num(item.likes) + " Likes · " + num(item.comments) + " 留言 · " + engage,
+    "分享/收藏"
+  ];
 }
 
 function buildDetail(item, max) {
@@ -64,10 +84,11 @@ function buildDetail(item, max) {
   const comments = num(item.comments);
   const likes = num(item.likes);
 
-  detail.appendChild(metricRow("Views", views, max.views, 20, String(views)));
-  detail.appendChild(metricRow("分享/收藏", engage, max.engage, 25, shares + " 分享 · " + saves + " 收藏"));
-  detail.appendChild(metricRow("留言", comments, max.comments, 25, String(comments)));
-  detail.appendChild(metricRow("Likes", likes, max.likes, 30, String(likes)));
+  const unscored = !!(item.unscored || item.score == null);
+  detail.appendChild(metricRow("Views", views, max.views, 20, String(views), unscored));
+  detail.appendChild(metricRow("分享/收藏", engage, max.engage, 25, shares + " 分享 · " + saves + " 收藏", unscored));
+  detail.appendChild(metricRow("留言", comments, max.comments, 25, String(comments), unscored));
+  detail.appendChild(metricRow("Likes", likes, max.likes, 30, String(likes), unscored));
 
   if (item.url) {
     const btn = el("a", "detail-ig", "去 IG 聽吓");
@@ -102,7 +123,7 @@ function entriesForPeriod(data, periodId) {
   return data.entries
     .filter((item) => periodOf(item) === periodId)
     .slice()
-    .sort((a, b) => Number(b.score) - Number(a.score) || a.rank - b.rank)
+    .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || a.rank - b.rank)
     .map((item, index) => Object.assign({}, item, { rank: index + 1 }));
 }
 
@@ -169,30 +190,31 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   app.appendChild(rulesLinkWrap);
 
   const hero = el("section", "hero");
-  hero.appendChild(el("div", "hero-label", period.heroLabel || data.hero.label));
-  hero.appendChild(el("p", "hero-artist", data.hero.artist));
-  hero.appendChild(el("p", "hero-song", data.hero.song));
+  const lead = entries[0] || null;
+  const leadParts = splitTitle(lead ? lead.title : "");
+  const leadUnscored = !!(lead && (lead.unscored || lead.score == null));
+  hero.appendChild(el("div", "hero-label", leadUnscored ? period.label : (period.heroLabel || data.hero.label)));
+  hero.appendChild(el("p", "hero-artist", lead ? leadParts.artist : data.hero.artist));
+  hero.appendChild(el("p", "hero-song", lead ? leadParts.song : data.hero.song));
 
   const stats = el("div", "hero-stats-row");
   const meta = el("p", "hero-meta");
-  if (Array.isArray(data.hero.metaLines)) {
-    data.hero.metaLines.forEach((line, i) => {
-      if (i) meta.appendChild(document.createElement("br"));
-      meta.appendChild(document.createTextNode(line));
-    });
-  } else {
-    meta.textContent = data.hero.meta;
-  }
+  const heroLines = lead ? heroLinesFor(lead) : (Array.isArray(data.hero.metaLines) ? data.hero.metaLines : [data.hero.meta]);
+  heroLines.forEach((line, i) => {
+    if (i) meta.appendChild(document.createElement("br"));
+    meta.appendChild(document.createTextNode(line));
+  });
   stats.appendChild(meta);
   const scoreBox = el("div", "hero-score");
-  scoreBox.appendChild(el("span", "num", data.hero.score));
-  scoreBox.appendChild(el("span", "lbl", data.hero.scoreLabel));
+  scoreBox.appendChild(el("span", "num", lead ? (leadUnscored ? "未計" : lead.score) : data.hero.score));
+  scoreBox.appendChild(el("span", "lbl", data.hero.scoreLabel || "綜合分"));
   stats.appendChild(scoreBox);
   hero.appendChild(stats);
 
-  if (data.hero.button && data.hero.url) {
+  const heroUrl = lead ? lead.url : data.hero.url;
+  if (data.hero.button && heroUrl) {
     const btn = el("a", "ig-btn", data.hero.button);
-    btn.href = data.hero.url;
+    btn.href = heroUrl;
     btn.target = "_blank";
     btn.rel = "noopener noreferrer";
     hero.appendChild(btn);
@@ -208,7 +230,7 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     toggle.tabIndex = 0;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", "detail-" + item.rank);
-    toggle.appendChild(el("div", "rank", String(item.rank)));
+    toggle.appendChild(el("div", "rank", item.unscored || item.score == null ? "–" : String(item.rank)));
 
     const main = el("div", "row-main");
     const title = el("h2", "row-title");
@@ -228,7 +250,7 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     toggle.appendChild(main);
 
     toggle.appendChild(el("div", "trend", item.trend == null ? "" : item.trend));
-    toggle.appendChild(el("div", "score", item.score == null ? "未知" : item.score));
+    toggle.appendChild(el("div", "score", item.unscored || item.score == null ? "未計" : item.score));
     row.appendChild(toggle);
     row.appendChild(buildDetail(item, maxes));
     const toggleRow = () => {

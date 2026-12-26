@@ -4,18 +4,18 @@
   "title": "每月排行榜",
   "tagline": "本地有音樂，就要有人播。排行榜每三日更新一次。",
   "month": "第1期 · 2026年12月",
-  "updated": "每三日更新 · 數據更新：2026/12/25 09:05（澳門時間）",
+  "updated": "每三日更新 · 數據更新：2026/12/26 18:37（澳門時間）",
   "hero": {
     "label": "本月榜首 · No.1",
     "artist": "祖絲",
     "song": "〈口紅〉",
-    "meta": "2026-12-15 推薦 · 570 Views · 16 Likes · 10 留言 · 6 分享/收藏",
+    "meta": "2026-12-15 推薦 · 573 Views · 16 Likes · 10 留言 · 6 分享/收藏",
     "score": "80.3",
     "scoreLabel": "綜合分",
     "button": "去 IG 聽吓",
     "url": "https://www.instagram.com/p/Dg9JLvXym83/",
     "metaLines": [
-      "2026-12-15 推薦 · 570",
+      "2026-12-15 推薦 · 573",
       "Views · 16 Likes · 10 留言 · 6",
       "分享/收藏"
     ]
@@ -24,11 +24,11 @@
     {
       "rank": 1,
       "title": "祖絲〈口紅〉",
-      "meta": "12-15 · 570 Views · 16 Likes · 10 留言 · 6 分享/收藏",
+      "meta": "12-15 · 573 Views · 16 Likes · 10 留言 · 6 分享/收藏",
       "trend": "–",
       "score": "80.3",
       "url": "https://www.instagram.com/p/Dg9JLvXym83/",
-      "views": 570,
+      "views": 573,
       "likes": 16,
       "comments": 10,
       "shares": 6,
@@ -38,11 +38,11 @@
     {
       "rank": 2,
       "title": "Daze in White〈說為我好〉",
-      "meta": "12-14 · 449 Views · 19 Likes · 2 留言 · 5 分享/收藏",
+      "meta": "12-14 · 452 Views · 19 Likes · 2 留言 · 5 分享/收藏",
       "trend": "–",
       "score": "57.4",
       "url": "https://www.instagram.com/p/Dg6nUiPynFm/",
-      "views": 449,
+      "views": 452,
       "likes": 19,
       "comments": 2,
       "shares": 5,
@@ -52,11 +52,11 @@
     {
       "rank": 3,
       "title": "B記〈凪〉",
-      "meta": "12-09 · 1,024 Views · 17 Likes · 2 留言 · 2 分享/收藏",
+      "meta": "12-09 · 1,032 Views · 17 Likes · 2 留言 · 2 分享/收藏",
       "trend": "–",
       "score": "53.7",
       "url": "https://www.instagram.com/p/Dgtt4kkT-hP/",
-      "views": 1024,
+      "views": 1032,
       "likes": 17,
       "comments": 2,
       "shares": 2,
@@ -68,7 +68,7 @@
       "title": "林靜翬〈Alone not Lonely〉",
       "meta": "12-08 · 842 Views · 25 Likes · 2 留言 · 0 分享/收藏",
       "trend": "–",
-      "score": "51.4",
+      "score": "51.3",
       "url": "https://www.instagram.com/p/DgrOHGHTk7G/",
       "views": 842,
       "likes": 25,
@@ -79,12 +79,26 @@
     },
     {
       "rank": 5,
-      "title": "林靜翬、鄧志舜〈天使乘涼戀愛巷〉",
-      "meta": "12-12 · 539 Views · 13 Likes · 6 留言 · 2 分享/收藏",
+      "title": "蔡國柱〈森林系酒店〉",
+      "meta": "12-23 · 722 Views · 15 Likes · 2 留言 · 3 分享/收藏",
       "trend": "–",
       "score": "49.5",
+      "url": "https://www.instagram.com/p/DhRwch-S0OS/",
+      "views": 722,
+      "likes": 15,
+      "comments": 2,
+      "shares": 2,
+      "saves": 1,
+      "period": 1
+    },
+    {
+      "rank": 6,
+      "title": "林靜翬、鄧志舜〈天使乘涼戀愛巷〉",
+      "meta": "12-12 · 541 Views · 13 Likes · 6 留言 · 2 分享/收藏",
+      "trend": "–",
+      "score": "49.4",
       "url": "https://www.instagram.com/p/Dg1bcp-S92j/",
-      "views": 539,
+      "views": 541,
       "likes": 13,
       "comments": 6,
       "shares": 2,
@@ -92,27 +106,13 @@
       "period": 1
     },
     {
-      "rank": 6,
-      "title": "蔡國柱〈森林系酒店〉",
-      "meta": "12-23 · 710 Views · 14 Likes · 2 留言 · 3 分享/收藏",
-      "trend": "–",
-      "score": "48.2",
-      "url": "https://www.instagram.com/p/DhRwch-S0OS/",
-      "views": 710,
-      "likes": 14,
-      "comments": 2,
-      "shares": 2,
-      "saves": 1,
-      "period": 1
-    },
-    {
       "rank": 7,
       "title": "麥子俊〈Moonlight〉",
-      "meta": "12-06 · 590 Views · 23 Likes · 0 留言 · 2 分享/收藏",
+      "meta": "12-06 · 591 Views · 23 Likes · 0 留言 · 2 分享/收藏",
       "trend": "–",
-      "score": "47.5",
+      "score": "47.4",
       "url": "https://www.instagram.com/p/DgmAl5Uz42B/",
-      "views": 590,
+      "views": 591,
       "likes": 23,
       "comments": 0,
       "shares": 1,
@@ -122,15 +122,15 @@
     {
       "rank": 8,
       "title": "蔡國柱〈Per se〉",
-      "meta": "12-10 · 475 Views · 16 Likes · 4 留言 · 1 分享/收藏",
+      "meta": "12-10 · 481 Views · 16 Likes · 4 留言 · 1 分享/收藏",
       "trend": "–",
-      "score": "42.6",
+      "score": "42.7",
       "titleLines": [
         "蔡國柱〈Per",
         "se〉"
       ],
       "url": "https://www.instagram.com/p/DgwUZbaSMKI/",
-      "views": 475,
+      "views": 481,
       "likes": 16,
       "comments": 4,
       "shares": 1,
@@ -142,7 +142,7 @@
       "title": "英美超市〈應早放假〉",
       "meta": "12-18 · 727 Views · 14 Likes · 1 留言 · 2 分享/收藏",
       "trend": "–",
-      "score": "41.8",
+      "score": "41.7",
       "titleLines": [
         "英美超市〈應早",
         "放假〉"
@@ -160,7 +160,7 @@
       "title": "馮月芊〈燈籠魚〉",
       "meta": "12-17 · 391 Views · 14 Likes · 0 留言 · 4 分享/收藏",
       "trend": "–",
-      "score": "41.1",
+      "score": "41.0",
       "titleLines": [
         "馮月芊〈燈籠",
         "魚〉"
@@ -176,11 +176,11 @@
     {
       "rank": 11,
       "title": "青原FIDA〈愛死機器人〉",
-      "meta": "12-07 · 665 Views · 14 Likes · 2 留言 · 1 分享/收藏",
+      "meta": "12-07 · 666 Views · 14 Likes · 2 留言 · 1 分享/收藏",
       "trend": "–",
-      "score": "39.0",
+      "score": "38.9",
       "url": "https://www.instagram.com/p/DgopbcoTW6x/",
-      "views": 665,
+      "views": 666,
       "likes": 14,
       "comments": 2,
       "shares": 0,
@@ -190,11 +190,11 @@
     {
       "rank": 12,
       "title": "陳宜〈高傲的躲於盔甲中〉",
-      "meta": "12-13 · 569 Views · 20 Likes · 0 留言 · 0 分享/收藏",
+      "meta": "12-13 · 572 Views · 20 Likes · 0 留言 · 0 分享/收藏",
       "trend": "–",
       "score": "35.1",
       "url": "https://www.instagram.com/p/Dg340b7SuiQ/",
-      "views": 569,
+      "views": 572,
       "likes": 20,
       "comments": 0,
       "shares": 0,
@@ -204,15 +204,15 @@
     {
       "rank": 13,
       "title": "施文程〈彼岸海〉",
-      "meta": "12-11 · 434 Views · 8 Likes · 1 留言 · 3 分享/收藏",
+      "meta": "12-11 · 435 Views · 8 Likes · 1 留言 · 3 分享/收藏",
       "trend": "–",
-      "score": "33.1",
+      "score": "33.0",
       "titleLines": [
         "施文程〈彼岸",
         "海〉"
       ],
       "url": "https://www.instagram.com/reel/Dgy4-UTvL3N/",
-      "views": 434,
+      "views": 435,
       "likes": 8,
       "comments": 1,
       "shares": 3,
@@ -222,15 +222,15 @@
     {
       "rank": 14,
       "title": "2n〈輸喺起跑線〉",
-      "meta": "12-20 · 396 Views · 3 Likes · 2 留言 · 2 分享/收藏",
+      "meta": "12-20 · 397 Views · 3 Likes · 2 留言 · 2 分享/收藏",
       "trend": "–",
-      "score": "24.7",
+      "score": "24.6",
       "titleLines": [
         "2n〈輸喺起跑",
         "線〉"
       ],
       "url": "https://www.instagram.com/p/DhKBoezSxgu/",
-      "views": 396,
+      "views": 397,
       "likes": 3,
       "comments": 2,
       "shares": 1,
@@ -240,15 +240,15 @@
     {
       "rank": 15,
       "title": "澳門人樂隊〈神應許的聖誕〉",
-      "meta": "12-22 · 432 Views · 4 Likes · 1 留言 · 1 分享/收藏",
+      "meta": "12-22 · 438 Views · 4 Likes · 1 留言 · 1 分享/收藏",
       "trend": "–",
-      "score": "19.9",
+      "score": "20.0",
       "titleLines": [
         "澳門人樂隊〈神",
         "應許的聖誕〉"
       ],
       "url": "https://www.instagram.com/p/DhPMo3MSk1K/",
-      "views": 432,
+      "views": 438,
       "likes": 4,
       "comments": 1,
       "shares": 1,
@@ -258,7 +258,7 @@
     {
       "rank": 16,
       "title": "刃記〈人山人海〉",
-      "meta": "12-19 · 262 Views · 4 Likes · 2 留言 · 1 分享/收藏",
+      "meta": "12-19 · 263 Views · 4 Likes · 2 留言 · 1 分享/收藏",
       "trend": "–",
       "score": "19.1",
       "titleLines": [
@@ -266,7 +266,7 @@
         "海〉"
       ],
       "url": "https://www.instagram.com/p/DhHdukIy77e/",
-      "views": 262,
+      "views": 263,
       "likes": 4,
       "comments": 2,
       "shares": 0,
@@ -276,11 +276,11 @@
     {
       "rank": 17,
       "title": "Army•呀甜〈塔羅人生〉",
-      "meta": "12-21 · 364 Views · 4 Likes · 0 留言 · 1 分享/收藏",
+      "meta": "12-21 · 365 Views · 4 Likes · 0 留言 · 1 分享/收藏",
       "trend": "–",
-      "score": "16.1",
+      "score": "16.0",
       "url": "https://www.instagram.com/p/DhMo7t3yeK6/",
-      "views": 364,
+      "views": 365,
       "likes": 4,
       "comments": 0,
       "shares": 0,
@@ -304,16 +304,32 @@
     {
       "rank": 19,
       "title": "陳倚俐〈Let's Wave〉",
-      "meta": "12-24 · 180 Views · 1 Likes · 0 留言 · 0 分享/收藏",
+      "meta": "12-24 · 203 Views · 1 Likes · 0 留言 · 0 分享/收藏",
       "trend": "–",
-      "score": "4.7",
+      "score": "5.1",
       "url": "https://www.instagram.com/p/DhUXpR3yW1O/",
-      "views": 180,
+      "views": 203,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saves": 0,
       "period": 1
+    },
+    {
+      "rank": 1,
+      "title": "DJ Saiyan ft. 杜俊瑋〈White Lotus〉",
+      "meta": "12-26 · 199 Views · 5 Likes · 0 留言 · 3 分享/收藏",
+      "trend": "–",
+      "score": null,
+      "unscored": true,
+      "url": "https://www.instagram.com/p/DhZjM5uyr_0/",
+      "views": 199,
+      "likes": 5,
+      "comments": 0,
+      "shares": 3,
+      "saves": 0,
+      "period": 2,
+      "date": "2026-12-26"
     }
   ],
   "scoring": {
@@ -342,7 +358,8 @@
       "caption": "2027年1月",
       "from": "2026-12-25",
       "to": "2027-01-24",
-      "empty": "12月25日至31日發佈的曲目會歸入第2期。而家未有曲目。"
+      "empty": "12月25日至31日發佈的曲目會歸入第2期。而家未有曲目。",
+      "heroLabel": "第2期"
     }
   ]
 }
