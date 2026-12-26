@@ -48,7 +48,7 @@ function metricRow(label, value, max, weight, countText, unscored) {
   bar.appendChild(fill);
   row.appendChild(bar);
   row.appendChild(el("span", "metric-count", countText));
-  row.appendChild(el("span", "metric-pts", unscored ? "未計" : "+" + componentPoints(value, max, weight)));
+  row.appendChild(el("span", "metric-pts", unscored ? "未開始" : "+" + componentPoints(value, max, weight)));
   return row;
 }
 
@@ -194,8 +194,12 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   const leadParts = splitTitle(lead ? lead.title : "");
   const leadUnscored = !!(lead && (lead.unscored || lead.score == null));
   hero.appendChild(el("div", "hero-label", leadUnscored ? period.label : (period.heroLabel || data.hero.label)));
-  hero.appendChild(el("p", "hero-artist", lead ? leadParts.artist : data.hero.artist));
-  hero.appendChild(el("p", "hero-song", lead ? leadParts.song : data.hero.song));
+  if (leadUnscored) {
+    hero.appendChild(el("p", "hero-artist", "未開始"));
+  } else {
+    hero.appendChild(el("p", "hero-artist", lead ? leadParts.artist : data.hero.artist));
+    hero.appendChild(el("p", "hero-song", lead ? leadParts.song : data.hero.song));
+  }
 
   const stats = el("div", "hero-stats-row");
   const meta = el("p", "hero-meta");
@@ -205,10 +209,12 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     meta.appendChild(document.createTextNode(line));
   });
   stats.appendChild(meta);
-  const scoreBox = el("div", "hero-score");
-  scoreBox.appendChild(el("span", "num", lead ? (leadUnscored ? "未計" : lead.score) : data.hero.score));
-  scoreBox.appendChild(el("span", "lbl", data.hero.scoreLabel || "綜合分"));
-  stats.appendChild(scoreBox);
+  if (!leadUnscored) {
+    const scoreBox = el("div", "hero-score");
+    scoreBox.appendChild(el("span", "num", lead ? lead.score : data.hero.score));
+    scoreBox.appendChild(el("span", "lbl", data.hero.scoreLabel || "綜合分"));
+    stats.appendChild(scoreBox);
+  }
   hero.appendChild(stats);
 
   const heroUrl = lead ? lead.url : data.hero.url;
@@ -250,7 +256,8 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     toggle.appendChild(main);
 
     toggle.appendChild(el("div", "trend", item.trend == null ? "" : item.trend));
-    toggle.appendChild(el("div", "score", item.unscored || item.score == null ? "未計" : item.score));
+    const scoreEl = el("div", "score" + (item.unscored || item.score == null ? " pending" : ""), item.unscored || item.score == null ? "未開始" : item.score);
+    toggle.appendChild(scoreEl);
     row.appendChild(toggle);
     row.appendChild(buildDetail(item, maxes));
     const toggleRow = () => {
