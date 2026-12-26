@@ -189,10 +189,13 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   rulesLinkWrap.appendChild(rulesLink);
   app.appendChild(rulesLinkWrap);
 
-  const hero = el("section", "hero");
   const lead = entries[0] || null;
   const leadParts = splitTitle(lead ? lead.title : "");
   const leadUnscored = !!(lead && (lead.unscored || lead.score == null));
+  // Hide the 榜首 box until scoring for the period has ended.
+  // Keep the period 2 未開始 box.
+  if (leadUnscored) {
+  const hero = el("section", "hero");
   hero.appendChild(el("div", "hero-label", leadUnscored ? period.label : (period.heroLabel || data.hero.label)));
   if (leadUnscored) {
     hero.appendChild(el("p", "hero-artist", "未開始"));
@@ -226,6 +229,7 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     hero.appendChild(btn);
   }
   app.appendChild(hero);
+  }
 
   const list = el("section", "list");
   const maxes = metricMaxes(entries);
