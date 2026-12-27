@@ -119,6 +119,16 @@ function periodOf(item) {
   return Number(item.period) || 1;
 }
 
+
+function cutoffText(period) {
+  const m = String(period.caption || "").match(/(\d{4})年(\d{1,2})月/);
+  if (!m) return "";
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const last = new Date(year, month, 0).getDate();
+  return "截止時間：" + year + "年" + month + "月" + last + "日 23:59（澳門時間）";
+}
+
 function entriesForPeriod(data, periodId) {
   return data.entries
     .filter((item) => periodOf(item) === periodId)
@@ -190,46 +200,20 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   app.appendChild(rulesLinkWrap);
 
   const lead = entries[0] || null;
-  const leadParts = splitTitle(lead ? lead.title : "");
   const leadUnscored = !!(lead && (lead.unscored || lead.score == null));
-  // Hide the 榜首 box until scoring for the period has ended.
-  // Keep the period 2 未開始 box.
-  if (leadUnscored) {
+  // Current published boxes only. The after-cutoff final top-three layout is kept aside
+  // and is not switched on here.
   const hero = el("section", "hero");
-  hero.appendChild(el("div", "hero-label", leadUnscored ? period.label : (period.heroLabel || data.hero.label)));
   if (leadUnscored) {
+    hero.appendChild(el("div", "hero-label", period.label));
     hero.appendChild(el("p", "hero-artist", "未開始"));
   } else {
-    hero.appendChild(el("p", "hero-artist", lead ? leadParts.artist : data.hero.artist));
-    hero.appendChild(el("p", "hero-song", lead ? leadParts.song : data.hero.song));
-  }
-
-  const stats = el("div", "hero-stats-row");
-  const meta = el("p", "hero-meta");
-  const heroLines = lead ? heroLinesFor(lead) : (Array.isArray(data.hero.metaLines) ? data.hero.metaLines : [data.hero.meta]);
-  heroLines.forEach((line, i) => {
-    if (i) meta.appendChild(document.createElement("br"));
-    meta.appendChild(document.createTextNode(line));
-  });
-  stats.appendChild(meta);
-  if (!leadUnscored) {
-    const scoreBox = el("div", "hero-score");
-    scoreBox.appendChild(el("span", "num", lead ? lead.score : data.hero.score));
-    scoreBox.appendChild(el("span", "lbl", data.hero.scoreLabel || "綜合分"));
-    stats.appendChild(scoreBox);
-  }
-  hero.appendChild(stats);
-
-  const heroUrl = lead ? lead.url : data.hero.url;
-  if (data.hero.button && heroUrl) {
-    const btn = el("a", "ig-btn", data.hero.button);
-    btn.href = heroUrl;
-    btn.target = "_blank";
-    btn.rel = "noopener noreferrer";
-    hero.appendChild(btn);
+    hero.appendChild(el("div", "hero-label", "暫時排行"));
+    const cutoff = cutoffText(period);
+    if (cutoff) hero.appendChild(el("p", "hero-cutoff", cutoff));
+    hero.appendChild(el("p", "hero-artist", "數據仍在統計"));
   }
   app.appendChild(hero);
-  }
 
   const list = el("section", "list");
   const maxes = metricMaxes(entries);

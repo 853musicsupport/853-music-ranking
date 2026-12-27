@@ -608,3 +608,10 @@ h1.title {
   letter-spacing: 0;
   font-weight: 700;
 }
+
+.hero-cutoff {
+  margin: 12px 0 0;
+  color: #8e6443;
+  font-size: 14px;
+  line-height: 1.5;
+}
