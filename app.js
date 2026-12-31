@@ -216,10 +216,10 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
     hero.classList.add("hero-top10");
     const top10 = document.createElement("img");
     top10.className = "hero-top10-image";
-    top10.src = "period1-top10.png";
+    top10.src = "period1-top10.png?v=2";
     top10.width = 1400;
     top10.height = 2688;
-    top10.alt = "第1期最終排行 top 10：1 施文程〈彼岸海〉 100.0；2 蔡國柱〈森林系酒店〉 55.1；3 林靜翬〈Alone not Lonely〉 44.3；4 祖絲〈口紅〉 39.5；5 B記〈凪〉 39.4；6 麥子俊〈Moonlight〉 37.6；7 Daze in White〈說為我好〉 35.5；8 英美超市〈應早放假〉 34.3；9 陳宜〈高傲的躲於盔甲中〉 33.9；10 蔡國柱〈Per se〉 30.3";
+    top10.alt = "第1期最終排行 top 10：1 施文程〈彼岸海〉；2 蔡國柱〈森林系酒店〉；3 林靜翬〈Alone not Lonely〉；4 祖絲〈口紅〉；5 B記〈凪〉；6 麥子俊〈Moonlight〉；7 Daze in White〈說為我好〉；8 英美超市〈應早放假〉；9 陳宜〈高傲的躲於盔甲中〉；10 蔡國柱〈Per se〉";
     hero.appendChild(top10);
   } else if (leadUnscored) {
     hero.appendChild(el("div", "hero-label", period.label));
