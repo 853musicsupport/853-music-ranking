@@ -615,3 +615,31 @@ h1.title {
   font-size: 14px;
   line-height: 1.5;
 }
+
+.hero.hero-top10 { padding: 6px; }
+.hero-top10-image { display: block; width: 100%; height: auto; }
+
+.period-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  flex-wrap: wrap;
+}
+.period-tab {
+  appearance: none;
+  border: 1px solid #8a5f3d;
+  background: transparent;
+  color: #3a2416;
+  border-radius: 999px;
+  padding: 7px 14px 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.period-tab.active {
+  background: #3a2416;
+  color: #f1e3ca;
+  border-color: #3a2416;
+}

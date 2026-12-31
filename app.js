@@ -142,7 +142,9 @@ function render(data) {
   const defined = Array.isArray(data.periods) && data.periods.length
     ? data.periods
     : [{ id: 1, label: "第1期", caption: data.month, heroLabel: data.hero.label }];
-  const periods = defined.filter((p) => data.entries.some((item) => periodOf(item) === p.id));
+  const periods = defined.filter((p) => p.combined
+    ? Array.isArray(data.combinedEntries) && data.combinedEntries.length
+    : data.entries.some((item) => periodOf(item) === p.id));
   if (!periods.length) periods.push(defined[0]);
   let current = periods[0].id;
   const shell = el("div", "ranking-shell");
@@ -151,7 +153,9 @@ function render(data) {
   function paint() {
     shell.replaceChildren();
     const period = periods.find((p) => p.id === current) || periods[0];
-    const entries = entriesForPeriod(data, period.id);
+    const entries = period.combined
+      ? data.combinedEntries.slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || a.rank - b.rank).map((item, index) => Object.assign({}, item, { rank: index + 1 }))
+      : entriesForPeriod(data, period.id);
     renderPeriod(data, period, periods, entries, shell, (id) => {
       current = id;
       paint();
@@ -191,7 +195,7 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   }
   app.appendChild(el("div", "month", period.label + " · " + (period.caption || data.month)));
   if (data.periodRule) app.appendChild(el("p", "period-rule", data.periodRule));
-  app.appendChild(el("p", "updated", data.updated));
+  app.appendChild(el("p", "updated", period.updated || data.updated));
 
   const rulesLinkWrap = el("p", "rules-entry");
   const rulesLink = el("a", "rules-link", "查看完整規則");
@@ -204,7 +208,20 @@ function renderPeriod(data, period, periods, entries, app, onSelect) {
   // Current published boxes only. The after-cutoff final top-three layout is kept aside
   // and is not switched on here.
   const hero = el("section", "hero");
-  if (leadUnscored) {
+  if (period.combined) {
+    hero.appendChild(el("div", "hero-label", "綜合排行"));
+    hero.appendChild(el("p", "hero-cutoff", "第1期已結束，之後的數據計入綜合排行"));
+    hero.appendChild(el("p", "hero-artist", "數據仍在統計"));
+  } else if (period.final) {
+    hero.classList.add("hero-top10");
+    const top10 = document.createElement("img");
+    top10.className = "hero-top10-image";
+    top10.src = "period1-top10.png";
+    top10.width = 1400;
+    top10.height = 2688;
+    top10.alt = "第1期最終排行 top 10：1 施文程〈彼岸海〉 100.0；2 蔡國柱〈森林系酒店〉 55.1；3 林靜翬〈Alone not Lonely〉 44.3；4 祖絲〈口紅〉 39.5；5 B記〈凪〉 39.4；6 麥子俊〈Moonlight〉 37.6；7 Daze in White〈說為我好〉 35.5；8 英美超市〈應早放假〉 34.3；9 陳宜〈高傲的躲於盔甲中〉 33.9；10 蔡國柱〈Per se〉 30.3";
+    hero.appendChild(top10);
+  } else if (leadUnscored) {
     hero.appendChild(el("div", "hero-label", period.label));
     hero.appendChild(el("p", "hero-artist", "未開始"));
   } else {
